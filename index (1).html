@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taller de diagnóstico PC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<nav class="scroll" aria-label="Secciones">
+  <a href="#simulador">Simulador</a><a href="#pitidos">Códigos de pitidos</a><a href="#post">¿Qué es el POST?</a><a href="#mensajes">Mensajes en pantalla</a><a href="#antes">Antes de diagnosticar</a><a href="#problemas">Problemas en el POST</a><a href="#herramientas">Herramientas</a>
+</nav>
+
+<header class="band" id="simulador">
+ <div class="wrap">
+  <h1>Taller de diagnóstico: <span class="hl">arregla la PC paso a paso</span></h1>
+  <p class="lead">Elige una falla, sigue la guía y haz clic en la pieza que parpadea. Sin falla elegida, toca cualquier pieza para saber qué puede fallar, o enciéndela y te tocará una falla sorpresa. Cuando haga falta cambiar, limpiar o medir, arrastra la herramienta o refacción de la caja hasta la pieza. Sube el volumen: los pitidos se escuchan.</p>
+  <div class="sim" style="margin-top:18px">
+   <div class="leftcol"><div class="bench">
+    <svg id="pc" viewBox="0 0 660 430" role="img" aria-label="PC gamer abierta con monitor">
+     <defs>
+      <linearGradient id="rgb" x1="0" y1="0" x2="1" y2="1" spreadMethod="repeat">
+       <stop offset="0" stop-color="#ff2d55"/><stop offset=".17" stop-color="#ff9f0a"/><stop offset=".33" stop-color="#ffe14d"/><stop offset=".5" stop-color="#30d158"/><stop offset=".67" stop-color="#22d3ee"/><stop offset=".83" stop-color="#7c5cff"/><stop offset="1" stop-color="#ff2d55"/>
+       <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1 1" dur="5s" repeatCount="indefinite"/>
+      </linearGradient>
+      <linearGradient id="caseg" x1="0" x2="1"><stop offset="0" stop-color="#2b3040"/><stop offset="1" stop-color="#161922"/></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".35" stop-color="#fff" stop-opacity=".03"/><stop offset=".55" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset="1" stop-color="#8d96a3"/></linearGradient>
+      <linearGradient id="mbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#173b52"/><stop offset="1" stop-color="#0d2233"/></linearGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2d55"/><stop offset=".5" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+      <radialGradient id="floor"><stop offset="0" stop-color="#7c5cff" stop-opacity=".55"/><stop offset=".6" stop-color="#22d3ee" stop-opacity=".15"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <g id="fanb"><circle r="12.5" fill="#0b0d12"/><circle r="11.5" fill="none" stroke="url(#rgb)" stroke-width="2.2" filter="url(#glow)"/><g class="blade"><path d="M0-10Q6-6 0 0Q-6-6 0-10ZM10 0Q6 6 0 0Q6-6 10 0ZM0 10Q-6 6 0 0Q6 6 0 10ZM-10 0Q-6-6 0 0Q-6 6-10 0Z" fill="#3a4152"/><circle r="3" fill="#cfd5dd"/></g></g>
+     </defs>
+     <ellipse cx="210" cy="412" rx="210" ry="22" fill="url(#floor)"/>
+     <ellipse cx="520" cy="300" rx="120" ry="12" fill="url(#floor)" opacity=".7"/>
+     <g class="part" id="p-out" data-id="out" tabindex="0" role="button" aria-label="Contacto de pared">
+      <rect x="8" y="318" width="40" height="62" rx="8" fill="#eef1f5" stroke="#9aa3ae" stroke-width="2"/>
+      <rect x="20" y="334" width="4" height="12" rx="1" fill="#333"/><rect x="32" y="334" width="4" height="12" rx="1" fill="#333"/><circle cx="28" cy="361" r="4" fill="#333"/>
+     </g>
+     <path d="M40 352C70 352 66 380 86 378" fill="none" stroke="#111" stroke-width="5"/>
+     <rect x="58" y="28" width="304" height="384" rx="18" fill="url(#caseg)"/>
+     <rect x="58" y="28" width="304" height="384" rx="18" fill="none" stroke="url(#rgb)" stroke-width="2" opacity=".55"/>
+     <rect x="76" y="46" width="262" height="350" rx="8" fill="#090b10"/>
+     <rect x="342" y="34" width="14" height="372" rx="6" fill="#20242f"/>
+     <rect x="347" y="104" width="4" height="280" rx="2" fill="url(#rgb)" filter="url(#glow)"/>
+     <g class="part" id="p-pwr" data-id="pwr" tabindex="0" role="button" aria-label="Botón de encendido">
+      <circle cx="349" cy="62" r="11" fill="#11141b" stroke="#22d3ee" stroke-width="2" filter="url(#glow)"/><path d="M349 56v6M345 59a5 5 0 1 0 8 0" fill="none" stroke="#e9f6ff" stroke-width="1.6"/>
+     </g>
+     <circle id="led" cx="349" cy="86" r="3"/>
+     <g class="part" id="p-fan" data-id="fan" tabindex="0" role="button" aria-label="Ventilador del gabinete">
+      <rect x="78" y="84" width="30" height="42" rx="4" fill="#151821"/><use href="#fanb" transform="translate(93 105) scale(1.05)"/>
+     </g>
+     <g class="part" id="p-mb" data-id="mb" tabindex="0" role="button" aria-label="Tarjeta madre">
+      <rect x="112" y="56" width="180" height="280" rx="5" fill="url(#mbg)"/>
+      <g fill="none" stroke="#22d3ee" stroke-width="1.6" opacity=".55"><path d="M120 200h60v20h40M130 70v40M270 200v60h-40M200 280h70M124 290h40v30M228 190v18h46"/></g>
+      <g fill="#ffe14d" opacity=".9"><circle cx="180" cy="220" r="2"/><circle cx="230" cy="260" r="2"/><circle cx="164" cy="320" r="2"/></g>
+      <rect x="114" y="58" width="22" height="80" rx="3" fill="#2a3242"/><rect x="117" y="62" width="16" height="72" rx="2" fill="url(#rgb)" opacity=".8"/>
+      <rect x="248" y="268" width="28" height="28" rx="3" fill="#1b1f29" stroke="#ffe14d" stroke-width="1"/><text x="262" y="285" font-size="7" fill="#ffe14d" text-anchor="middle" font-family="Chakra Petch">BIOS</text>
+     </g>
+     <g class="part" id="p-cpu" data-id="cpu" tabindex="0" role="button" aria-label="Procesador y disipador">
+      <rect x="140" y="80" width="80" height="80" rx="10" fill="url(#gm)"/>
+      <path d="M148 86v68M155 86v68M162 86v68M198 86v68M205 86v68M212 86v68" stroke="#7d8793" stroke-width="2"/>
+      <circle cx="180" cy="120" r="31" fill="none" stroke="url(#rgb)" stroke-width="3" filter="url(#glow)"/>
+      <use href="#fanb" transform="translate(180 120) scale(2.25)"/>
+     </g>
+     <g class="part" id="p-ram" data-id="ram" tabindex="0" role="button" aria-label="Memoria RAM">
+      <rect x="230" y="64" width="52" height="118" fill="#fff" fill-opacity="0"/>
+      <g fill="#1a1d26" stroke="#3a4152"><rect x="234" y="76" width="9" height="102" rx="2"/><rect x="247" y="76" width="9" height="102" rx="2"/><rect x="260" y="76" width="9" height="102" rx="2"/><rect x="273" y="76" width="9" height="102" rx="2"/></g>
+      <g fill="url(#rgb)" filter="url(#glow)"><rect x="234" y="68" width="9" height="10" rx="2"/><rect x="247" y="68" width="9" height="10" rx="2"/><rect x="260" y="68" width="9" height="10" rx="2"/><rect x="273" y="68" width="9" height="10" rx="2"/></g>
+      <g fill="#d6b24a"><rect x="234" y="175" width="9" height="3"/><rect x="247" y="175" width="9" height="3"/><rect x="260" y="175" width="9" height="3"/><rect x="273" y="175" width="9" height="3"/></g>
+     </g>
+     <g class="part" id="p-gpu" data-id="gpu" tabindex="0" role="button" aria-label="Tarjeta de video">
+      <rect x="102" y="212" width="218" height="42" rx="7" fill="#1a1d26" stroke="#3a4152"/>
+      <path d="M104 214h214" stroke="url(#rgb)" stroke-width="3" filter="url(#glow)"/>
+      <path d="M286 222l26 0l-8 24h-26Z" fill="#ff2d55" opacity=".85"/>
+      <rect x="104" y="252" width="120" height="5" fill="#d6b24a"/>
+      <use href="#fanb" transform="translate(150 234) scale(1.35)"/><use href="#fanb" transform="translate(220 234) scale(1.35)"/>
+      <text x="268" y="240" font-size="10" fill="#e9f6ff" font-family="Chakra Petch" text-anchor="middle">GPU</text>
+     </g>
+     <g class="part" id="p-disk" data-id="disk" tabindex="0" role="button" aria-label="Disco duro">
+      <rect x="296" y="90" width="40" height="78" rx="5" fill="#2563eb"/><rect x="300" y="96" width="32" height="20" rx="3" fill="#e9f0ff"/><text x="316" y="110" font-size="8" fill="#2563eb" text-anchor="middle" font-family="Chakra Petch">SSD</text>
+      <circle cx="316" cy="150" r="3" fill="#30d158"/>
+      <path d="M298 160C285 160 290 182 284 192" fill="none" stroke="#ff2d55" stroke-width="3"/>
+     </g>
+     <g class="part" id="p-spk" data-id="spk" tabindex="0" role="button" aria-label="Bocina interna">
+      <circle cx="146" cy="300" r="14" fill="#11141b" stroke="#ff9f0a" stroke-width="2"/><circle cx="146" cy="300" r="8" fill="none" stroke="#ff9f0a" opacity=".7"/><circle cx="146" cy="300" r="3" fill="#ff9f0a"/>
+     </g>
+     <g class="part" id="p-bat" data-id="bat" tabindex="0" role="button" aria-label="Batería CMOS">
+      <circle cx="206" cy="300" r="15" fill="url(#gm)" stroke="#30d158" stroke-width="2"/><text x="206" y="304" font-size="11" text-anchor="middle" fill="#222">+</text>
+     </g>
+     <g class="part" id="p-psu" data-id="psu" tabindex="0" role="button" aria-label="Fuente de poder">
+      <rect x="82" y="344" width="184" height="46" rx="6" fill="#151821" stroke="#3a4152"/><use href="#fanb" transform="translate(118 367) scale(1.5)"/>
+      <rect x="160" y="356" width="88" height="22" rx="4" fill="#ffe14d"/><text x="204" y="371" font-size="12" fill="#111" text-anchor="middle" font-family="Chakra Petch" font-weight="700">500 W</text>
+     </g>
+     <path d="M266 368C302 368 302 300 292 300" fill="none" stroke="#ff2d55" stroke-width="4" stroke-linecap="round"/>
+     <path d="M266 376C310 376 312 260 292 240" fill="none" stroke="#ffe14d" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+     <rect x="76" y="46" width="262" height="350" rx="8" fill="url(#glass)" pointer-events="none"/>
+     <g class="part" id="p-mon" data-id="mon" tabindex="0" role="button" aria-label="Monitor">
+      <path d="M500 222l-14 62h48l-14-62Z" fill="#2b3040"/><rect x="452" y="282" width="116" height="10" rx="5" fill="#2b3040"/>
+      <rect x="386" y="32" width="268" height="198" rx="14" fill="url(#rgb)" opacity=".75" filter="url(#glow)"/>
+      <rect x="390" y="36" width="260" height="190" rx="12" fill="#11141b"/>
+      <rect id="glass" x="402" y="48" width="236" height="160" rx="4" fill="#030604"/>
+      <g id="scr"></g>
+      <rect x="402" y="48" width="236" height="160" rx="4" fill="url(#glass)" pointer-events="none"/>
+     </g>
+     <g class="tag"><text x="430" y="322">Pasa el cursor o toca</text><text x="430" y="338" style="font-weight:400">cualquier pieza</text></g>
+     <path d="M424 326c-20 0-40 -10-52 -40" fill="none" stroke="#9aa3ae" stroke-dasharray="3 4"/>
+     <g id="fx" pointer-events="none"></g>
+    </svg>
+    <div class="tip" id="tip" role="tooltip"></div>
+   </div>
+   <div class="tray">
+    <p class="lbl">Caja de herramientas y refacciones: arrastra una a la pieza (o tócala y luego toca la pieza)</p>
+    <div class="tools" id="tray"></div>
+   </div></div>
+   <div class="panel" aria-live="polite">
+    <p class="lbl">Elige una falla para resolver</p>
+    <div class="chips" id="chips"></div>
+    <div class="card" id="card">
+     <div class="prog"><span id="bar"></span></div>
+     <p class="kick" id="snum">Modo libre</p>
+     <h3 id="stxt">Toca cualquier pieza de la PC para conocerla</h3>
+     <p class="hint" id="shint">O elige una falla arriba, o presiona el botón de encendido para una falla sorpresa.</p>
+     <p class="res" id="sres"></p>
+    </div>
+    <ol class="log" id="log"></ol>
+    <div class="row"><button class="btn alt" id="reset">Reiniciar</button><button class="btn alt" id="replay" hidden>Repetir pitidos</button></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band dark" id="pitidos">
+ <div class="wrap">
+  <h2>Códigos de pitidos del BIOS: escúchalos</h2>
+  <p class="lead">Los pitidos solo avisan errores fatales: pasan tan temprano en el arranque que el video todavía no funciona. Lo que importa es cuántos son, si son largos o cortos y cómo se agrupan. Elige la marca de tu BIOS (aparece en el manual de la tarjeta madre) y presiona ▶.</p>
+  <div class="big">
+   <button class="play" data-p="s" aria-label="Escuchar pitido normal">▶</button>
+   <div><div class="code"><b>Pitido normal</b><span class="dots"></span></div><div class="act">Un pitido corto al terminar el POST = todo bien (algunas Compaq dan dos). Algunas PCs recientes ya no traen bocina, y las que usan UEFI pueden guardar el error en un registro de eventos.</div></div>
+  </div>
+  <div class="quiz" id="quiz">
+   <div><p class="kick" style="color:#ffe14d">Reto</p><h3 style="color:#fff">¿Qué falla es? Escucha y adivina</h3><p class="act" id="qb">Presiona "Nuevo reto".</p></div>
+   <div class="row" style="margin-top:0"><button class="btn go" id="qnew">Nuevo reto</button><button class="btn alt" id="qagain" disabled>Volver a escuchar</button><span class="score" id="qs">Aciertos: 0 / 0</span></div>
+   <div class="qopts" id="qo"></div>
+   <p class="act" id="qr"></p>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <input class="search" id="q" type="search" placeholder="Buscar: memoria, video, 1-3-1…" aria-label="Buscar código">
+  <p class="bnote" id="bnote"></p>
+  <ul class="blist" id="blist"></ul>
+ </div>
+</section>
+
+<section class="band" id="post">
+ <div class="wrap">
+  <div class="def">
+   <p class="kick">Definición</p>
+   <h2><span class="hl">POST</span> = Power-On Self Test</h2>
+   <p class="lead" style="color:#d6dcea">La <b>autoprueba de encendido</b>: un conjunto de rutinas guardadas en el chip ROM BIOS de la tarjeta madre que se ejecuta <b>cada vez que enciendes la PC, antes de cargar el sistema operativo</b>. Revisa CPU, ROM, memoria, video, teclado y discos. Es breve y solo detecta fallas "duras" (no intermitentes), pero es la primera línea de defensa: si encuentra una falla grave, detiene el arranque y avisa.</p>
+  </div>
+  <h2 style="margin-top:34px">Míralo trabajar: provoca una falla</h2>
+  <p class="lead">Elige en qué prueba quieres que falle (o ninguna) y enciende. Fíjate: si la falla ocurre <b>antes</b> de que funcione el video, solo puede avisar con pitidos; si ocurre <b>después</b>, avisa con un mensaje en pantalla.</p>
+  <div class="live">
+   <div>
+    <ol class="steps" id="psteps"></ol>
+    <div class="row"><button class="btn go" id="prun">Encender y ver el POST</button><button class="btn alt" id="pclr">Sin falla</button></div>
+    <p class="hint" style="margin-top:10px">Toca una prueba para marcarla como dañada (se pone en rojo).</p>
+   </div>
+   <div class="mini">
+    <div class="miniscr" id="mscr"><span class="dim">PC apagada</span></div>
+    <div class="ptag" id="pout">Aviso: —</div>
+   </div>
+  </div>
+  <h2 style="margin-top:34px">Las 3 formas en que avisa</h2>
+  <div class="grid3">
+   <div class="box"><h3>Pitidos</h3><p>Por la bocina de la tarjeta madre. Errores fatales antes de que exista imagen.</p></div>
+   <div class="box"><h3>Códigos checkpoint</h3><p>Números hexadecimales que el POST escribe en el puerto 80h al iniciar cada prueba. Se leen con una tarjeta POST (PCI) en una ranura; si la PC se traba, el último código dice qué prueba falló.</p></div>
+   <div class="box"><h3>Mensajes en pantalla</h3><p>Aparecen cuando el video ya está inicializado. Cambian según la marca y versión del BIOS.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="mensajes" style="padding-top:0">
+ <div class="wrap two">
+  <div>
+   <h2>Mensajes en pantalla (Award BIOS)</h2>
+   <table class="stack"><thead><tr><th>Mensaje</th><th>Qué significa y qué hacer</th></tr></thead><tbody id="msgs"></tbody></table>
+  </div>
+  <div>
+   <h2>Códigos numéricos IBM</h2>
+   <p class="lead" style="font-size:15px">Se muestran en pantalla; las primeras cifras dicen el subsistema.</p>
+   <table class="stack"><thead><tr><th>Código</th><th>Subsistema con error</th></tr></thead><tbody id="ibm"></tbody></table>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="antes" style="background:#0f121a;border-block:1px solid var(--line)">
+ <div class="wrap two">
+  <div>
+   <h2>Antes de diagnosticar</h2>
+   <p class="lead">Siete pasos para partir siempre del mismo punto. Márcalos conforme avances.</p>
+   <div class="cbar"><span id="prebar"></span></div><p class="ccount" id="precnt"></p><ul class="chk" id="pre"></ul>
+  </div>
+  <div>
+   <h2>Reglas de oro</h2>
+   <p class="lead">Casi nunca se "repara": se reinstala o se reemplaza. IBM encontró que más del 60% de las fallas eran por mala instalación o configuración.</p>
+   <div class="grid3" style="grid-template-columns:minmax(0,1fr)">
+    <div class="box"><h3>Pieza conocida buena</h3><p>Cambia una pieza sospechosa por una que sabes que funciona. Si la falla se mueve o desaparece, encontraste al culpable.</p></div>
+    <div class="box"><h3>Método bootstrap</h3><p>Deja lo mínimo: fuente, tarjeta madre, CPU con disipador, un módulo de RAM y video. Si arranca, agrega una pieza a la vez y prueba cada vez. Si hay teclado, sus 3 LEDs parpadean al encender: señal de que CPU y tarjeta madre viven.</p></div>
+    <div class="box"><h3>Con método</h3><p>Un cambio a la vez, prueba después de cada uno y anótalo todo. No descartes lo obvio. La fuente y los cables son de lo que más falla: ten repuestos.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="problemas">
+ <div class="wrap two">
+  <div>
+   <h2>Si hay error en el POST, revisa</h2>
+   <p class="lead">Casi siempre es instalación o configuración; la pieza dañada es menos común.</p>
+   <div class="cbar"><span id="postchkbar"></span></div><p class="ccount" id="postchkcnt"></p><ul class="chk" id="postchk"></ul>
+  </div>
+  <div id="herramientas">
+   <h2>Herramientas de diagnóstico</h2>
+   <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))" id="tools"></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band" style="padding-top:0"><div class="wrap">
+ <div class="credits"><p class="kick" style="color:#9aa3b5">Elaborado por</p><p class="cname">JADE JANAI LEAL PONCE</p></div>
+ Resumen interactivo del capítulo 20, "PC Diagnostics, Testing, and Maintenance", de <i>Upgrading and Repairing PCs</i> (Scott Mueller). Los pitidos son una simulación: consulta siempre el manual de tu tarjeta madre para tu versión exacta de BIOS.</div></footer>
+
+<script src="script.js"></script>
+</body>
+</html>
