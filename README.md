@@ -10,9 +10,5 @@ Página web interactiva en español que resume el capítulo 20, "PC Diagnostics,
 - Qué es el POST y una simulación del POST donde provocas una falla.
 - Mensajes de error en pantalla, códigos numéricos IBM, listas de revisión y herramientas de diagnóstico.
 
-## Cómo usarla
-
-Abre `index.html` en el navegador (junto con `style.css` y `script.js` en la misma carpeta). Sube el volumen para escuchar los pitidos.
-
 
 Elaborado por **JADE JANAI LEAL PONCE**.
