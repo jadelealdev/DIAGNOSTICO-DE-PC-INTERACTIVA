@@ -14,13 +14,5 @@ Página web interactiva en español que resume el capítulo 20, "PC Diagnostics,
 
 Abre `index.html` en el navegador (junto con `style.css` y `script.js` en la misma carpeta). Sube el volumen para escuchar los pitidos.
 
-### Publicarla con GitHub Pages
-
-1. Sube `index.html`, `style.css`, `script.js` y `README.md` a la raíz del repositorio (no dentro de una carpeta).
-2. En el repositorio entra a **Settings → Pages**.
-3. En **Source** elige la rama `main` y la carpeta `/ (root)`, y guarda.
-4. En unos minutos la página queda en `https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/`.
-
-## Créditos
 
 Elaborado por **JADE JANAI LEAL PONCE**.
